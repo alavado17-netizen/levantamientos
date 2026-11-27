@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21407A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Levantamientos">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Levantamiento Técnico · Sermeind</title>
+<style>
+  html,body{margin:0;height:100%;background:#152B55;overflow:hidden}
+  iframe{border:0;width:100%;height:100%;display:block}
+  #cargando{position:fixed;inset:0;display:grid;place-items:center;color:#C9D4EC;font:600 16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="cargando">Cargando Levantamiento Técnico…</div>
+<iframe id="app" title="Levantamiento Técnico" allow="geolocation; camera; clipboard-write; fullscreen; screen-wake-lock" allowfullscreen></iframe>
+<script>
+  // Portal de Levantamiento Técnico: abre la aplicación de Google Apps Script sin el aviso de Google.
+  var APP='https://script.google.com/macros/s/AKfycbyw5MmyL6Gt2UM_VC3hV9zY7xXKWjs0KABgr6AnfndqxuLWmGy7DmmHMNm3oyvLNsXg/exec';
+  var v=(new URLSearchParams(location.search).get('v')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,60);
+  var f=document.getElementById('app');
+  f.onload=function(){var c=document.getElementById('cargando'); if(c) c.remove();};
+  f.src=APP+(v?'?v='+encodeURIComponent(v):'');
+</script>
+</body>
+</html>
